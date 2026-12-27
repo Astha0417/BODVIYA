@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BODVIYA — Learn. Move. Track. Thrive.</title>
+<style>
+:root{--bg:#f4f7f2;--card:#fff;--ink:#12231d;--mut:#5d6f68;--g:#0f7a55;--g2:#0a5a3f;--lime:#c9f26b;--line:#e2e9e3;--warn:#fff4e2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:90px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;max-width:1000px;margin:auto}.logo{font-weight:900;font-size:1.3rem;letter-spacing:-.03em}.logo b{color:var(--g)}
+main{max-width:1000px;margin:auto;padding:0 14px}.view{display:none}.view.on{display:block}
+h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.04em}h2{margin:26px 0 10px;font-size:1.25rem}h3{margin:0 0 4px;font-size:1.02rem}p{margin:4px 0}.mut{color:var(--mut)}
+.hero{background:linear-gradient(135deg,var(--g2),var(--g));color:#fff;border-radius:26px;padding:28px 22px}.hero .btn{background:var(--lime);color:var(--ink)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.small{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}button.card{text-align:left;cursor:pointer;font:inherit;color:inherit}.big{font-size:2rem}
+.btn{border:0;border-radius:12px;padding:10px 16px;background:var(--g);color:#fff;font:600 .95rem system-ui;cursor:pointer;margin:6px 6px 0 0;display:inline-block;text-decoration:none}.btn.alt{background:#e8f1ea;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px}.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;cursor:pointer;font:inherit;color:inherit}.chip.on{background:var(--ink);color:#fff}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;font:inherit;background:#fff;margin:4px 0 8px}input[type=checkbox]{width:auto}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}ol,ul{padding-left:20px;margin:8px 0}
+.warn{background:var(--warn);border-radius:14px;padding:12px 14px;margin:10px 0}.tag{display:inline-block;background:#e8f1ea;border-radius:8px;padding:2px 8px;font-size:.78rem;margin:2px 2px 0 0}
+.time{font-size:3.6rem;font-weight:900;text-align:center;color:var(--g);font-variant-numeric:tabular-nums}a{color:var(--g)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+nav button{flex:1;max-width:120px;border:0;background:none;padding:9px 2px;font:600 .72rem system-ui;color:var(--mut);cursor:pointer}nav button span{display:block;font-size:1.3rem}nav button.on{color:var(--g)}
+</style></head><body>
+<header><div class="logo">BOD<b>VIYA</b></div><div class="mut">Learn · Move · Track · Thrive</div></header>
+<main>
+
+<section class="view on" id="home">
+<div class="hero"><h1>Aaj apne body ke liye kya karoge?</h1><p>Pick one. 10 minutes is a good start.</p><button class="btn" data-go="move">Start moving →</button></div>
+<h2>Jump in</h2><div class="grid small">
+<button class="card" data-go="food"><div class="big">🥭</div><h3>Fruits &amp; veggies</h3></button>
+<button class="card" data-go="yoga"><div class="big">🧘</div><h3>Yoga steps</h3></button>
+<button class="card" data-go="move"><div class="big">🏃</div><h3>Exercise by goal</h3></button>
+<button class="card" data-go="gym"><div class="big">🏋️</div><h3>Gym corner</h3></button>
+<button class="card" data-go="meds"><div class="big">💊</div><h3>Medicine guide</h3></button>
+<button class="card" data-go="me"><div class="big">📊</div><h3>My health</h3></button>
+<button class="card" data-go="research"><div class="big">📚</div><h3>Research papers</h3></button></div>
+<h2>Myth or fact?</h2><div class="card"><h3 id="mq"></h3><button class="btn alt" data-m="Myth">Myth</button><button class="btn alt" data-m="Fact">Fact</button><button class="btn alt" id="mnext">Next</button><p id="ma"></p></div>
+</section>
+
+<section class="view" id="food"><h1>Food explorer</h1><p>📄 <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5837313">Research: Fruit and vegetables ↗</a></p><input id="fq" placeholder="Search: palak, mango, iron…"><div class="chips" id="fchips"></div><p class="mut" id="fcount"></p><div class="grid small" id="flist"></div>
+<p class="mut">“Good for” shows key nutrients, not treatment. Eat a variety and wash produce well. <a target="_blank" rel="noopener" href="https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI24thJune2024fin.pdf">ICMR-NIN guidelines ↗</a></p></section>
+
+<section class="view" id="yoga"><h1>Yoga, step by step</h1><p>📄 <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/24795403/">Research: Yoga and blood pressure ↗</a></p><p class="mut">Breathe normally, never force a pose.</p><div class="chips" id="ychips"></div><div id="ylist"></div></section>
+
+<section class="view" id="move"><h1>Exercise by goal</h1><div class="chips" id="echips"></div><div class="grid" id="elist"></div>
+<div class="warn">Warm up 5 minutes first. Stop if you feel chest pain, dizziness, or unusual breathlessness, and get medical help.</div>
+<h2>Timer</h2><div class="card"><select id="tact"></select><div class="time" id="tdisp">00:00</div><button class="btn" id="tgo">Start</button><button class="btn alt" id="tsave">Finish &amp; save</button><button class="btn alt" id="treset">Reset</button><p class="mut" id="tmsg"></p>
+<input id="sp" placeholder="🎧 Paste a Spotify playlist link"><button class="btn alt" id="spb">Add music</button><div id="spbox"></div></div></section>
+
+<section class="view" id="gym"><h1>Gym corner</h1><p>📄 <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/35228201/">Research: Muscle-strengthening ↗</a></p><p class="mut">Form first, weight second. Under 18: train only with a qualified coach.</p><div class="chips" id="gchips"></div><div id="glist"></div>
+<h2>Protein reference</h2><div class="card"><input id="gw" type="number" placeholder="Your weight (kg)"><p id="gp" class="mut">Reference for healthy adults.</p><p class="mut">ICMR-NIN: 0.83 g/kg/day for healthy adults. Active people may need more; ask a dietitian. <a target="_blank" rel="noopener" href="https://www.nin.res.in/rdabook/brief_note.pdf">Source ↗</a></p></div>
+<div class="warn"><b>Never</b> use steroids or unknown “mass gainer” injections or powders. Check with a doctor before any supplement.</div></section>
+
+<section class="view" id="meds"><h1>Medicine guide</h1><div class="warn"><b>Sirf jaankari, prescription nahi.</b> Dose label ya doctor se lo. Children, pregnancy, or kidney/liver disease: ask a doctor first. Emergency in India: <a href="tel:112">112</a> · Ambulance: <a href="tel:108">108</a></div><input id="mdq" placeholder="Search medicine or use…"><div id="mlist"></div>
+<p class="mut">More: <a target="_blank" rel="noopener" href="https://medlineplus.gov/druginformation.html">MedlinePlus drug information ↗</a></p></section>
+
+<section class="view" id="research"><h1>Research library</h1><p class="mut">Proof khud check karo.</p><h2>Research papers</h2><div class="card" style="margin-bottom:10px"><h3>Fruit and vegetables</h3><p class="mut">Aune et al., International Journal of Epidemiology, 2017 · review of 95 studies</p><p><b>Finding:</b> Zyada fruit-sabzi khane wale logon mein heart disease, cancer aur jaldi death ka risk kam dekha gaya.</p><p><b>Limit:</b> Observational studies: link dikhata hai, cause prove nahi karta.</p><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5837313">Read paper ↗</a></div><div class="card" style="margin-bottom:10px"><h3>Muscle-strengthening</h3><p class="mut">Momma et al., British Journal of Sports Medicine, 2022 · cohort studies review</p><p><b>Finding:</b> Strength training karne walon mein death aur major diseases ka risk 10–17% kam dekha gaya.</p><p><b>Limit:</b> Observational. Bahut zyada volume ka extra fayda clear nahi.</p><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/35228201/">Read paper ↗</a></div><div class="card" style="margin-bottom:10px"><h3>Protein and muscle</h3><p class="mut">Morton et al., British Journal of Sports Medicine, 2018 · 49 trials, 1863 people</p><p><b>Finding:</b> Weight training ke saath protein supplement se strength aur muscle mein thoda extra gain. Lagbhag 1.6 g/kg/day ke baad aur fayda nahi.</p><p><b>Limit:</b> Healthy adults ke liye. Supplement zaroori hai, ye iska matlab nahi.</p><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Read paper ↗</a></div><div class="card" style="margin-bottom:10px"><h3>Yoga and blood pressure</h3><p class="mut">Cramer et al., American Journal of Hypertension, 2014 · 7 trials, 452 people</p><p><b>Finding:</b> Yoga blood pressure mein madad kar sakta hai.</p><p><b>Limit:</b> Evidence weak hai. BP ki medicine band mat karo.</p><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/24795403/">Read paper ↗</a></div><h2>Official guidelines</h2><div class="card" style="margin-bottom:10px"><h3>Dietary Guidelines for Indians</h3><p class="mut">ICMR-NIN, 2024</p><a target="_blank" rel="noopener" href="https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI24thJune2024fin.pdf">Open ↗</a></div><div class="card" style="margin-bottom:10px"><h3>Nutrient requirements (protein 0.83 g/kg)</h3><p class="mut">ICMR-NIN, 2020</p><a target="_blank" rel="noopener" href="https://www.nin.res.in/rdabook/brief_note.pdf">Open ↗</a></div><div class="card" style="margin-bottom:10px"><h3>Physical activity fact sheet</h3><p class="mut">WHO</p><a target="_blank" rel="noopener" href="https://www.who.int/news-room/fact-sheets/detail/physical-activity">Open ↗</a></div><div class="card" style="margin-bottom:10px"><h3>Obesity definition for Asian Indians</h3><p class="mut">Diabetes & Metabolic Syndrome, 2025</p><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/39814628/">Open ↗</a></div></section>
+<section class="view" id="me"><h1>My health</h1>
+<div class="grid small"><div class="card"><div class="big" id="smin">0</div>minutes this month</div><div class="card"><div class="big" id="sses">0</div>sessions</div><div class="card"><div class="big" id="sday">0</div>active days</div></div>
+<h2>History</h2><input type="month" id="month"><div id="hist"></div>
+<h2>BMI check (18+)</h2><div class="card"><input id="age" type="number" placeholder="Age"><input id="ht" type="number" placeholder="Height (cm)"><input id="wt" type="number" placeholder="Weight (kg)"><input id="ws" type="number" placeholder="Waist (cm), optional"><button class="btn" id="bmib">Check</button><p id="bmio"></p></div>
+<h2>Report locker (18+)</h2><div class="card"><p class="mut">Stored in this browser only. Not read or analysed. Show reports to your doctor.</p><input type="file" id="rf" accept="image/*,application/pdf"><p class="mut" id="rm"></p><div id="rl"></div></div>
+<h2>My data</h2><button class="btn alt" id="exp">Download</button><button class="btn alt" id="wipe">Delete everything</button></section>
+</main>
+<nav id="nav"></nav>
+<script>
+const $=i=>document.getElementById(i),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem("bv2_"+k))??d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem("bv2_"+k,JSON.stringify(v))}catch(e){}};
+const tabs=[["home","🏠","Home"],["food","🥗","Food"],["yoga","🧘","Yoga"],["move","🏃","Exercise"],["gym","🏋️","Gym"],["meds","💊","Meds"],["research","📚","Research"],["me","📊","Me"]];
+function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));[...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.go===id));scrollTo(0,0)}
+tabs.forEach(([id,i,n])=>{const b=E("button",id==="home"?"on":"",`<span>${i}</span>${n}`);b.dataset.go=id;$("nav").append(b)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+function chips(box,names,fn){names.forEach((n,i)=>{const b=E("button","chip"+(i?"":" on"),n);b.onclick=()=>{[...box.children].forEach(c=>c.classList.remove("on"));b.classList.add("on");fn(n)};box.append(b)});fn(names[0])}
+
+/* food */
+const F=`Fruit|🥭|Mango|Vitamin A, vitamin C
+Fruit|🍌|Banana|Potassium, quick energy
+Fruit|🍎|Apple|Fibre
+Fruit|🍊|Orange|Vitamin C
+Fruit|🍈|Guava (amrud)|Vitamin C, fibre
+Fruit|🍈|Papaya|Vitamin A, vitamin C
+Fruit|🍉|Watermelon|Water
+Fruit|🍈|Muskmelon|Water, vitamin A
+Fruit|🍇|Grapes|Water, antioxidants
+Fruit|🔴|Pomegranate (anar)|Fibre, vitamin C
+Fruit|🍍|Pineapple|Vitamin C
+Fruit|🍐|Pear|Fibre
+Fruit|🟢|Amla|Vitamin C
+Fruit|🟤|Chikoo|Fibre, energy
+Fruit|🟣|Jamun|Fibre, antioxidants
+Fruit|🍓|Strawberry|Vitamin C
+Fruit|🥝|Kiwi|Vitamin C
+Fruit|🍋|Lemon|Vitamin C
+Fruit|🍑|Peach|Vitamin C, fibre
+Fruit|🟠|Litchi|Vitamin C
+Fruit|🟡|Custard apple|Vitamin C, energy
+Fruit|🥥|Coconut|Fibre, fats
+Fruit|🟤|Dates (khajoor)|Energy, fibre
+Leafy|🥬|Spinach (palak)|Iron, folate
+Leafy|🌿|Fenugreek (methi)|Iron, fibre
+Leafy|🥬|Mustard (sarson)|Vitamin A, calcium
+Leafy|🌿|Amaranth (chaulai)|Iron, calcium
+Leafy|🌿|Bathua|Vitamin A, iron
+Leafy|🌿|Coriander|Vitamin A, vitamin C
+Leafy|🌿|Mint (pudina)|Flavour, antioxidants
+Leafy|🌿|Curry leaves|Antioxidants
+Leafy|🌿|Drumstick leaves|Iron, vitamin A, calcium
+Leafy|🥬|Cabbage|Vitamin C, fibre
+Vegetable|🥦|Broccoli|Vitamin C, fibre
+Vegetable|🥦|Cauliflower|Vitamin C
+Vegetable|🍅|Tomato|Vitamin C, lycopene
+Vegetable|🧅|Onion|Fibre, antioxidants
+Vegetable|🧄|Garlic|Flavour, antioxidants
+Vegetable|🫚|Ginger|Flavour, antioxidants
+Vegetable|🫑|Capsicum|Vitamin C
+Vegetable|🌶️|Green chilli|Vitamin C
+Vegetable|🍆|Brinjal|Fibre
+Vegetable|🟢|Lady finger (bhindi)|Fibre, folate
+Vegetable|🥒|Cucumber|Water
+Vegetable|🥒|Bottle gourd (lauki)|Water, light to digest
+Vegetable|🥒|Ridge gourd (turai)|Water, fibre
+Vegetable|🥒|Bitter gourd (karela)|Vitamin C, fibre
+Vegetable|🟢|Pointed gourd (parwal)|Fibre
+Vegetable|🟢|Tinda|Water, fibre
+Vegetable|🎃|Pumpkin (kaddu)|Vitamin A
+Vegetable|🫛|Green peas|Protein, fibre
+Vegetable|🫘|French beans|Fibre, folate
+Vegetable|🫘|Cluster beans (gawar)|Fibre
+Vegetable|🥢|Drumstick (sahjan)|Vitamin C, fibre
+Vegetable|🌽|Corn|Energy, fibre
+Vegetable|🍄|Mushroom|B vitamins
+Vegetable|🟢|Raw banana|Fibre, potassium
+Vegetable|🟤|Jackfruit (raw)|Fibre
+Root|🥕|Carrot|Vitamin A
+Root|🟣|Beetroot|Folate, fibre
+Root|⚪|Radish (mooli)|Vitamin C
+Root|🥔|Potato|Energy, potassium
+Root|🍠|Sweet potato|Vitamin A, fibre
+Root|⚪|Turnip (shalgam)|Vitamin C
+Root|🟤|Arbi|Energy, fibre
+Root|🟤|Yam (suran)|Energy, fibre
+Protein|🫘|Moong dal|Protein, fibre
+Protein|🫘|Chana|Protein, fibre, iron
+Protein|🫘|Rajma|Protein, fibre
+Protein|🫘|Soybean|Protein
+Protein|🧀|Paneer|Protein, calcium
+Protein|🥛|Milk and curd|Protein, calcium
+Protein|🥚|Egg|Protein, vitamin B12
+Protein|🍗|Chicken|Protein
+Protein|🐟|Fish|Protein, healthy fats
+Protein|🥜|Peanuts|Protein, healthy fats`.split("\n").map(l=>l.split("|"));
+let fcat="All";
+function foods(){const q=$("fq").value.toLowerCase(),r=F.filter(f=>(fcat==="All"||f[0]===fcat)&&(f[2]+f[3]).toLowerCase().includes(q));$("flist").innerHTML="";$("fcount").textContent=r.length?r.length+" foods":"Nothing found.";r.forEach(f=>$("flist").append(E("div","card",`<div class="big">${f[1]}</div><h3>${f[2]}</h3><p class="mut">Good for: ${f[3]}</p>`)))}
+$("fq").oninput=foods;chips($("fchips"),["All","Fruit","Leafy","Vegetable","Root","Protein"],c=>{fcat=c;foods()});
+
+/* yoga: cat, name, time, steps, caution */
+const Y=[["Beginner","Tadasana (Mountain)","30 sec",["Stand with feet together or slightly apart","Spread weight evenly on both feet","Lengthen your spine, relax shoulders","Raise arms overhead on an inhale","Hold, then lower on an exhale"],"Dizziness: keep arms down."],
+["Balance","Vrikshasana (Tree)","30 sec each side",["Stand tall and fix your eyes on one point","Shift weight to the left leg","Place right foot on ankle, calf or inner thigh, not on the knee","Join palms at chest or overhead","Release and switch sides"],"Use a wall if balance is weak."],
+["Back","Bhujangasana (Cobra)","20 sec, 3 times",["Lie on your stomach, palms under shoulders","Keep elbows close to the body","Inhale and lift the chest gently","Keep hips on the floor, shoulders away from ears","Exhale and come down"],"Avoid in pregnancy, after recent abdominal surgery or with a back injury."],
+["Relax","Balasana (Child's pose)","1 min",["Kneel and sit back on your heels","Fold forward, forehead to the floor","Arms forward or beside you","Breathe slowly into your back"],"Be careful with knee pain."],
+["Back","Setu Bandhasana (Bridge)","20 sec, 3 times",["Lie on your back, knees bent, feet hip-width","Arms by your sides","Press feet down and lift hips","Keep knees over ankles","Lower slowly"],"Avoid with a neck injury."],
+["Flexibility","Adho Mukha Svanasana (Downward dog)","30 sec",["Start on hands and knees","Tuck toes and lift hips up","Make an inverted V","Bend knees a little if hamstrings are tight","Return to knees"],"Avoid with uncontrolled BP or wrist injury."],
+["Flexibility","Paschimottanasana (Forward bend)","30 sec",["Sit with legs straight","Inhale and lengthen your spine","Exhale and hinge forward from the hips","Hold shins or feet without pulling","Come up slowly"],"Avoid with a slipped disc."],
+["Strength","Virabhadrasana II (Warrior 2)","30 sec each side",["Step feet wide apart","Turn right foot out, left slightly in","Bend right knee over the ankle","Stretch arms out, look over right hand","Straighten and switch"],"Shorten the stance if knees hurt."],
+["Beginner","Surya Namaskar","3–5 slow rounds",["Pranamasana: stand, palms together","Raised arms: inhale, reach up","Forward fold: exhale","Lunge: right leg back","Plank","Lower knees, chest and chin","Cobra: inhale","Downward dog: exhale","Lunge: right foot forward","Forward fold","Raised arms","Palms together; repeat with the left leg"],"Ask a doctor first with heart, BP, back problems or pregnancy."],
+["Breathing","Anulom Vilom","3–5 min",["Sit comfortably, spine straight","Close right nostril, inhale through left","Close left, exhale through right","Inhale through right","Close right, exhale through left. That is one round"],"No breath holding; stop if light-headed."],
+["Relax","Shavasana","5 min",["Lie on your back","Let feet fall apart, palms up","Close your eyes","Relax the body from toes to head","Roll to one side before getting up"],"Late pregnancy: lie on your left side."]];
+chips($("ychips"),["All",...new Set(Y.map(y=>y[0]))],c=>{$("ylist").innerHTML="";Y.filter(y=>c==="All"||y[0]===c).forEach(y=>{const d=E("details","",`<summary>${y[1]} <span class="tag">${y[2]}</span></summary><ol>${y[3].map(s=>`<li>${s}</li>`).join("")}</ol><div class="warn">⚠️ ${y[4]}</div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(y[1]+" yoga steps")}">▶ Find videos on YouTube</a>`);$("ylist").append(d)})});
+
+/* exercise */
+const X={"Start here":[["Brisk walk","20–30 min","Talk comfortably, but not sing"],["Wall push-ups","2 × 10","Body in a straight line"],["Chair squats","2 × 10","Sit back, stand tall"],["March in place","3 min","Good warm-up"]],
+"Strength":[["Squats","3 × 12","Knees follow toes"],["Push-ups","3 × 8–12","Start on knees if needed"],["Lunges","3 × 10 each","Keep torso upright"],["Plank","3 × 20–40 sec","Do not let hips sag"]],
+"Stamina":[["Jogging","15–30 min","Build up slowly"],["Cycling","30 min","Adjust seat height"],["Skipping","5 × 1 min","Soft landings"],["Stair climbing","10 min","Use the railing"]],
+"Flexibility":[["Hamstring stretch","30 sec each","No bouncing"],["Hip flexor stretch","30 sec each","Tuck pelvis"],["Chest opener","30 sec","Use a doorway"],["Cat–cow","10 rounds","Move with breath"]],
+"Back & posture":[["Bird dog","2 × 8 each","Keep back flat"],["Glute bridge","3 × 12","Squeeze at the top"],["Chin tucks","10 reps","Good for screen breaks"],["Shoulder blade squeeze","2 × 12","Hold 3 seconds"]],
+"Weight management":[["Walking","30–45 min","Consistency matters most"],["Dancing","20–30 min","Pick music you enjoy"],["Bodyweight circuit","3 rounds","Squat, push-up, lunge, plank"],["Swimming","20–30 min","With lifeguard present"]],
+"Seniors":[["Sit to stand","2 × 8","Use a sturdy chair"],["Heel raises","2 × 10","Hold a support"],["Heel-to-toe walk","10 steps × 3","Stay near a wall"],["Easy walk","10–20 min","Rest when needed"]]};
+chips($("echips"),Object.keys(X),c=>{$("elist").innerHTML="";X[c].forEach(x=>$("elist").append(E("div","card",`<h3>${x[0]}</h3><span class="tag">${x[1]}</span><p class="mut">${x[2]}</p>`)))});
+
+/* gym */
+const G={"Beginner (3 days)":[["Day A",["Goblet squat 3×10","Dumbbell bench press 3×10","Lat pulldown 3×10","Plank 3×30 sec"]],["Day B",["Romanian deadlift 3×10","Overhead press 3×10","Seated cable row 3×10","Dead bug 3×8 each"]],["Day C",["Leg press 3×12","Incline push-up 3×10","One-arm dumbbell row 3×10","Farmer carry 3×30 m"]]],
+"Push / Pull / Legs":[["Push",["Bench press 4×6–10","Shoulder press 3×8–10","Incline dumbbell press 3×10","Triceps pushdown 3×12"]],["Pull",["Lat pulldown or pull-up 4×6–10","Barbell row 3×8–10","Face pull 3×15","Biceps curl 3×12"]],["Legs",["Squat 4×6–10","Romanian deadlift 3×8–10","Walking lunge 3×10 each","Calf raise 4×15"]]],
+"Rules":[["Warm-up",["5 min easy cardio","1–2 light sets before heavy lifts"]],["Progress",["When all reps feel clean, add a small amount of weight","Rest 1–3 minutes between sets"]],["Recovery",["Do not train the same muscles hard on back-to-back days","Sleep well and drink water"]],["Safety",["Use a spotter for heavy bench or squat","Sharp pain means stop"]]]};
+chips($("gchips"),Object.keys(G),c=>{$("glist").innerHTML="";G[c].forEach(([n,l],i)=>{const d=E("details","",`<summary>${n}</summary><ul>${l.map(s=>`<li>${s}</li>`).join("")}</ul>`);d.open=!i;$("glist").append(d)})});
+$("gw").oninput=()=>{const w=+$("gw").value;$("gp").textContent=w>=30&&w<=250?`About ${Math.round(w*.83)} g protein a day (healthy adult reference).`:"Reference for healthy adults."};
+
+/* meds: name, use, caution */
+const M=[["ORS","Replaces fluid and salts in diarrhoea or vomiting","Mix the whole packet in exactly the water stated on it. See a doctor for blood in stool, very little urine or unusual sleepiness."],
+["Paracetamol","Fever and mild pain","Overdose can badly damage the liver. Check cold medicines so you don't take it twice."],
+["Ibuprofen","Pain and swelling","Avoid with stomach ulcer, kidney disease, possible dengue or in pregnancy unless a doctor says so."],
+["Antacids","Acidity and heartburn","Frequent acidity needs a doctor. Chest pain may be the heart: call emergency."],
+["Cetirizine","Allergy, sneezing, itching","Can cause sleepiness. Breathing trouble or face swelling is an emergency."],
+["Iron and folic acid","Anaemia; often given in pregnancy","Take as advised. Keep away from children: iron overdose is dangerous."],
+["Antibiotics","Some bacterial infections, not colds or flu","Only on prescription. Complete it as told; never share or reuse."],
+["Metformin","Type 2 diabetes (prescription)","Do not start, stop or change without your doctor."],
+["Amlodipine","High blood pressure (prescription)","Feeling fine is not a reason to stop."],
+["Levothyroxine","Low thyroid (prescription)","Usually taken on an empty stomach; follow your doctor's timing."],
+["Salbutamol inhaler","Quick relief in asthma (prescription)","Needing it often means see your doctor. No relief: emergency."]];
+function meds(){const q=$("mdq").value.toLowerCase();$("mlist").innerHTML="";M.filter(m=>(m[0]+m[1]).toLowerCase().includes(q)).forEach(m=>$("mlist").append(E("details","",`<summary>💊 ${m[0]}</summary><p><b>Used for:</b> ${m[1]}</p><div class="warn">${m[2]}</div>`)));if(!$("mlist").children.length)$("mlist").textContent="Not listed. Ask a pharmacist or doctor."}
+$("mdq").oninput=meds;meds();
+
+/* myths */
+const Q=[["Protein is only for gym-goers.","Myth","Every body needs protein."],["Colds are cured by antibiotics.","Myth","Colds are caused by viruses; antibiotics do not work on them."],["Adults should train muscles at least 2 days a week.","Fact","WHO recommends this along with aerobic activity."],["Normal BMI always means healthy.","Myth","It is only a screening measure."]];let qi=0;
+const ask=()=>{$("mq").textContent=Q[qi][0];$("ma").textContent=""};ask();$("mnext").onclick=()=>{qi=(qi+1)%Q.length;ask()};document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>$("ma").textContent=(b.dataset.m===Q[qi][1]?"✅ Correct. ":"❌ It's a "+Q[qi][1].toLowerCase()+". ")+Q[qi][2]);
+
+/* timer + history */
+["Walking","Running","Yoga","Gym","Cycling","Dance","Stretching","Other"].forEach(a=>$("tact").append(new Option(a)));
+let base=0,start=null,iv=null;const secs=()=>base+(start?Math.floor((Date.now()-start)/1000):0),fmt=s=>[s/3600|0,(s%3600)/60|0,s%60].filter((v,i)=>i||v).map(v=>String(v).padStart(2,"0")).join(":");
+const paint=()=>$("tdisp").textContent=fmt(secs());
+function stop(){base=secs();start=null;clearInterval(iv);$("tgo").textContent=base?"Resume":"Start";paint()}
+$("tgo").onclick=()=>{if(start)return stop();start=Date.now();iv=setInterval(paint,250);$("tgo").textContent="Pause";$("tmsg").textContent=""};
+$("treset").onclick=()=>{stop();base=0;stop()};
+$("tsave").onclick=()=>{stop();if(!base){$("tmsg").textContent="Start the timer first.";return}const s=load("s",[]);s.push({a:$("tact").value,s:base,d:Date.now()});save("s",s);base=0;stop();$("tmsg").textContent="Saved! See it in the Me tab.";hist()};
+const day=t=>{const d=new Date(t);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+function hist(){const s=load("s",[]).filter(x=>day(x.d).startsWith($("month").value)).reverse();$("smin").textContent=Math.round(s.reduce((n,x)=>n+x.s,0)/60);$("sses").textContent=s.length;$("sday").textContent=new Set(s.map(x=>day(x.d))).size;$("hist").innerHTML="";s.forEach(x=>{const c=E("div","card");c.textContent=`${x.a} · ${fmt(x.s)} · ${new Date(x.d).toLocaleString()}`;$("hist").append(c)});if(!s.length)$("hist").textContent="No sessions yet."}
+$("month").value=day(Date.now()).slice(0,7);$("month").onchange=hist;hist();
+
+function music(u){const m=String(u).match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|track)\/(\w+)/);if(m)$("spbox").innerHTML=`<iframe title="Spotify" style="border:0;width:100%;margin-top:10px" height="152" allow="encrypted-media" src="https://open.spotify.com/embed/${m[1]}/${m[2]}"></iframe>`;return !!m}
+$("spb").onclick=()=>{if(music($("sp").value))save("sp",$("sp").value);else $("tmsg").textContent="Paste a valid Spotify link."};music(load("sp",""));
+
+$("bmib").onclick=()=>{const a=+$("age").value,h=+$("ht").value,w=+$("wt").value,c=+$("ws").value,o=$("bmio");if(a&&a<18){o.textContent="Under 18 needs age-wise growth charts. Please ask a doctor.";return}if(!(a>=18&&a<=120&&h>=100&&h<=230&&w>=25&&w<=300)){o.textContent="Enter valid age, height and weight.";return}const b=w/(h/100)**2;o.innerHTML=`<b>BMI ${b.toFixed(1)}</b> — ${b<18.5?"below the usual range":b<=23?"within the usual Asian Indian range":"above 23: obesity range in the 2025 Asian Indian definition"}.${c>=40&&c<=200?` Waist/height ${(c/h).toFixed(2)}${c/h>.5?" (above 0.5)":""}.`:""} A screening check, not a diagnosis. <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/39814628/">Source ↗</a>`};
+
+/* report locker */
+const db=()=>new Promise((y,n)=>{const r=indexedDB.open("bv2",1);r.onupgradeneeded=()=>r.result.createObjectStore("r",{keyPath:"id"});r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
+async function tx(mode,fn){const d=await db();return new Promise((y,n)=>{const t=d.transaction("r",mode),q=fn(t.objectStore("r"));t.oncomplete=()=>{d.close();y(q.result)};t.onerror=()=>n(t.error)})}
+async function reps(){try{const all=await tx("readonly",s=>s.getAll());$("rl").innerHTML="";all.forEach(r=>{const d=E("div"),a=E("a","btn alt"),x=E("button","btn alt","Delete");a.textContent=r.n;a.download=r.n;a.href=URL.createObjectURL(r.f);x.onclick=async()=>{await tx("readwrite",s=>s.delete(r.id));reps()};d.append(a,x);$("rl").append(d)})}catch(e){$("rm").textContent="File storage isn't available in this browser."}}
+$("rf").onchange=async()=>{const f=$("rf").files[0];if(!f)return;if(!(+$("age").value>=18))$("rm").textContent="Enter your age (18+) in the BMI box first.";else if(f.size>5e6)$("rm").textContent="Keep it under 5 MB.";else{try{await tx("readwrite",s=>s.put({id:Date.now(),n:f.name,f}));$("rm").textContent="Saved.";reps()}catch(e){$("rm").textContent="Could not save."}}$("rf").value=""};reps();
+$("exp").onclick=()=>{const a=E("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({sessions:load("s",[])},null,2)]));a.download="bodviya-data.json";a.click()};
+$("wipe").onclick=async()=>{if(!confirm("Delete all saved data?"))return;Object.keys(localStorage).filter(k=>k.startsWith("bv2_")).forEach(k=>localStorage.removeItem(k));try{await tx("readwrite",s=>s.clear())}catch(e){}location.reload()};
+</script></body></html>
