@@ -16,3 +16,5 @@ Open `index.html` in a browser. No installation needed.
 
 ## Note
 This is an early demo for education only, not medical advice. Health content has not yet been reviewed by a medical professional. Without login, data stays in your browser. With login (Supabase), email and activity history are stored online; report files stay in the browser.
+
+feature update branch created for pull request practice
