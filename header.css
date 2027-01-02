@@ -1,0 +1,156 @@
+/* header */
+header {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5vw;
+  border-bottom: 1px solid var(--line);
+  background: rgba(5,9,20,.72);
+  backdrop-filter: blur(18px);
+  position: relative;
+  z-index: 8;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg,#6ae5ff,#7662ff);
+  color: #07101e;
+  font-size: 22px;
+  font-weight: 900;
+  box-shadow: 0 0 28px #42cfff55;
+}
+.brand strong {
+  display: block;
+  font-size: 17px;
+  letter-spacing: .12em;
+  line-height: 1.1;
+}
+.brand strong span {
+  color: var(--cyan);
+}
+.brand small {
+  display: block;
+  font: 9px 'DM Mono',monospace;
+  letter-spacing: .14em;
+  color: var(--mut);
+  margin-top: 4px;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 10px 'DM Mono',monospace;
+  letter-spacing: .12em;
+}
+.top {
+  height: 76px;
+  padding: 0 clamp(14px,4vw,56px);
+  gap: 16px;
+  z-index: 20;
+}
+.lotus {
+  width: 46px;
+  height: 38px;
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px #53dcff88);
+  flex: none;
+}
+.brand strong {
+  font-size: 24px;
+  letter-spacing: .03em;
+}
+.brand small {
+  font: 11px 'Manrope';
+  letter-spacing: .02em;
+}
+.menu {
+  display: flex;
+  gap: 26px;
+  margin-left: auto;
+}
+.dd {
+  all: unset;
+  position: relative;
+  display: block;
+}
+.dd summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.dd summary:after {
+  content: " ⌄";
+  color: var(--mut);
+}
+.dd div {
+  position: absolute;
+  top: 34px;
+  left: -12px;
+  background: #0a1330f5;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 6px;
+  min-width: 190px;
+  z-index: 30;
+}
+.dd div button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  padding: 9px 12px;
+  border-radius: 9px;
+}
+.dd div button:hover {
+  background: #17305a;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lotus {
+  width: 46px;
+  height: 38px;
+  stroke: var(--cyan);
+}
+.brandmini .lotus {
+  width: 34px;
+  height: 28px;
+}
+.tool {
+  border: 1px solid #53dcff66;
+  background: #0b1a36cc;
+  color: #edf6ff;
+  border-radius: 99px;
+  padding: 8px 14px;
+  font: 600 .85rem Manrope,system-ui,sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tool[hidden] {
+  display: none;
+}
+.tool[aria-pressed=true] {
+  border-color: #9fdcff;
+  box-shadow: 0 0 16px #53dcff88;
+}

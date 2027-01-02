@@ -1,50 +1,30 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BODVIYA — Learn. Move. Track. Thrive.</title>
-<link rel="stylesheet" href="css/style.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"}}</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/explorer.css">
+<link rel="stylesheet" href="css/body-parts.css">
+<link rel="stylesheet" href="css/nutrition.css">
+<link rel="stylesheet" href="css/health.css">
+<link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-<header>
- <a class="brand" href="#home" data-go="home"><span class="brand-mark">B</span><span><strong>BOD<span>VIYA</span></strong><small>YOUR BODY. YOUR UNIVERSE.</small></span></a>
- <div class="header-right"><span class="status-dot"></span><span class="mut">BODYVERSE ONLINE</span><span class="experience-label">3D EXPERIENCE</span></div>
-</header>
+<header class="top">
+<a class="brand" href="#home" data-go="home"><svg class="lotus" viewBox="0 0 48 40" aria-hidden="true"><path d="M24 4c7 7 8 18 0 27-8-9-7-20 0-27zM5 13c9 0 16 7 19 18C13 32 6 25 5 13zM43 13c-9 0-16 7-19 18 11 1 18-6 19-18zM2 27c6 8 14 10 22 7 8 3 16 1 22-7"/></svg><span><strong>BODVIYA</strong><small>Your Body, Your Universe.</small></span></a>
+<div class="menu"><details class="dd"><summary>Explore</summary><div><button type="button" data-go="explore">Body Explorer</button><button type="button" data-go="parts">Body Parts</button><button type="button" data-go="nutrition">Nutrition Galaxy</button></div></details><details class="dd"><summary>Learn</summary><div><button type="button" data-go="food">Food guide</button><button type="button" data-go="meds">Medicine guide</button><button type="button" data-go="research">Knowledge Lab</button></div></details><details class="dd"><summary>Track</summary><div><button type="button" data-go="health">My Health</button><button type="button" data-go="move">Movement Zone</button><button type="button" data-go="yoga">Yoga</button><button type="button" data-go="gym">Strength Station</button></div></details><details class="dd"><summary>More</summary><div><button type="button" data-go="me">Account &amp; records</button><button type="button" data-go="home">Home</button></div></details></div>
+<button type="button" class="pill" data-go="explore">Get Started</button></header>
 <main>
-
 <section class="view on" id="home">
-<div class="world-shell">
- <div class="world-topline"><span><i></i> BODVIYA BODYVERSE</span><span class="world-hint">DRAG TO ROTATE · TAP AN ORGAN TO LEARN</span></div>
- <div class="world-stage" id="bxStage">
-  <canvas id="bxCanvas" aria-label="Interactive 3D human anatomy model"></canvas>
-  <div class="world-overlay" id="bxHero">
-   <div class="eyebrow">EXPLORE · LEARN · LIVE BETTER</div>
-   <h1>Step into the<br><em>Bodyverse.</em></h1>
-   <p>Your body, your universe. Look beneath the skin in 3D.</p>
-   <button type="button" class="btn primary" id="bxEnter">ENTER YOUR BODYVERSE <span>↗</span></button>
-  </div>
-  <nav class="bx-zones" aria-label="Bodyverse zones"><button type="button" data-go="food"><i>🥗</i>Nutrition Galaxy</button><button type="button" data-go="yoga"><i>🧘</i>Calm Zone · Yoga</button><button type="button" data-go="move"><i>🏃</i>Movement Zone</button><button type="button" data-go="gym"><i>🏋️</i>Strength Station</button><button type="button" data-go="meds"><i>💊</i>Medicine Guide</button><button type="button" data-go="research"><i>📚</i>Knowledge Lab</button><button type="button" data-go="me"><i>📊</i>My Health</button></nav>
-  <div class="bx-ui" id="bxUi" hidden>
-   <div class="bx-tools">
-    <h4>Layers</h4><button type="button" class="bx-btn" data-layer="skin" aria-pressed="true">Skin</button><button type="button" class="bx-btn" data-layer="muscles" aria-pressed="false">Muscles</button><button type="button" class="bx-btn" data-layer="skeleton" aria-pressed="false">Skeleton</button><button type="button" class="bx-btn" data-layer="organs" aria-pressed="true">Organs</button>
-    <h4>View</h4><button type="button" class="bx-btn" data-view="front">Front</button><button type="button" class="bx-btn" data-view="back">Back</button><button type="button" class="bx-btn" data-view="left">Left side</button><button type="button" class="bx-btn" data-view="right">Right side</button>
-    <div class="bx-zoom"><button type="button" class="bx-btn" data-zoom="0.8" aria-label="Zoom in">＋</button><button type="button" class="bx-btn" data-zoom="1.25" aria-label="Zoom out">－</button></div>
-    <button type="button" class="bx-btn" id="bxReset">⟲ Reset</button>
-    <button type="button" class="bx-btn" id="bxExit">✕ Exit</button>
-   </div>
-   <aside class="bx-info" aria-live="polite">
-    <canvas id="bxPreview" width="240" height="170" hidden></canvas>
-    <small id="bxSystem"></small><h3 id="bxName"></h3><p id="bxFunc"></p>
-    <h4>Interesting facts</h4><ul id="bxFacts"></ul>
-    <h4>Wellness tip</h4><p id="bxTip"></p>
-    <div class="bx-actions"><button type="button" class="btn alt" id="bxIsolate" hidden>Isolate organ</button><button type="button" class="btn alt" id="bxMore" hidden></button></div>
-    <p class="bx-note">General education only, not medical advice or diagnosis.</p>
-   </aside>
-   <div class="bx-organs"><button type="button" class="chip" data-organ="brain">Brain</button><button type="button" class="chip" data-organ="heart">Heart</button><button type="button" class="chip" data-organ="lungs">Lungs</button><button type="button" class="chip" data-organ="liver">Liver</button><button type="button" class="chip" data-organ="stomach">Stomach</button><button type="button" class="chip" data-organ="kidneys">Kidneys</button><button type="button" class="chip" data-organ="intestines">Intestines</button></div>
-  </div>
-  <div class="bx-loading" id="bxLoading" role="status">Loading 3D anatomy…</div>
- </div>
- <div class="world-bottom bx-credit"><span>3D anatomy: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D © The Database Center for Life Science</a>, <a href="models/LICENSE.txt" target="_blank">CC BY-SA 2.1 JP</a> (simplified) · adult male model</span></div>
+<div class="hero3d">
+ <div class="stage" data-stage="home"></div>
+ <div class="hero-copy"><h1>Step into the<br><b>BODVIYA</b> <em>Bodyverse</em></h1><p>Explore • Learn • Live Better</p><button type="button" class="pill glow" data-go="explore">Enter Your Bodyverse →</button></div>
+ <nav class="side" aria-label="Bodyverse zones"><button type="button" data-go="explore"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M5 9h14M12 8v7M12 15l-4 7M12 15l4 7"/></svg></i>Body Explorer</button><button type="button" data-go="parts"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-7-5-11 5-6 10 3 4 5 4 6 2 1 2 3 2 6-2 5-5 1-15-6-10zM12 6V2"/></svg></i>Body Parts</button><button type="button" data-go="nutrition"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c-6-4-10 3-6 10 2 4 4 3 6 2 2 1 4 2 6-2 4-7 0-14-6-10zM12 8c0-3 1-5 4-6"/></svg></i>Nutrition Galaxy</button><button type="button" data-go="move"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="4" r="2"/><path d="M6 12l4-4 4 2 3 4h3M13 10l-3 6 4 3 1 4M10 16l-6 2"/></svg></i>Movement Zone</button><button type="button" data-go="gym"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg></i>Strength Station</button><button type="button" data-go="research"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-6 11h16L14 9V3M7 15h10"/></svg></i>Knowledge Lab</button><button type="button" data-go="health"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C-5 9 5-1 12 7c7-8 17 2 0 14zM6 12h3l2-3 2 6 2-3h3"/></svg></i>My Health</button></nav>
+ <a class="scroll" href="#checkin">Scroll to Explore<br>⌄</a>
 </div>
+<div class="below" id="checkin">
 <div class="welcome-row"><div><div class="eyebrow">YOUR DAILY CHECK-IN</div><h2>Aaj apne body ke liye kya karoge?</h2><p class="mut">Pick one. 10 minutes is a good start.</p></div><button class="btn" data-go="move">START MOVING ↗</button></div>
 <h2>Jump in</h2><div class="grid small">
 <button class="card" data-go="food">
@@ -78,7 +58,40 @@
   <button class="btn alt" data-m="Fact">Fact</button>
   <button class="btn alt" id="mnext">Next</button>
   <p id="ma"></p></div>
-</section>
+</div></section>
+<section class="view" id="explore">
+<div class="scene">
+ <div class="stage" data-stage="explore"></div>
+ <div class="left"><div class="brandmini"><svg class="lotus" viewBox="0 0 48 40" aria-hidden="true"><path d="M24 4c7 7 8 18 0 27-8-9-7-20 0-27zM5 13c9 0 16 7 19 18C13 32 6 25 5 13zM43 13c-9 0-16 7-19 18 11 1 18-6 19-18zM2 27c6 8 14 10 22 7 8 3 16 1 22-7"/></svg>BODVIYA</div><button type="button" class="opt on" data-layer="skin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Skin</button><button type="button" class="opt" data-layer="muscles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c0-6 3-10 4-14l5 1-1 5c5-1 9 1 9 5-2 5-11 6-17 3z"/></svg>Muscles</button><button type="button" class="opt" data-layer="skeleton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l7-7a3 3 0 115 0 3 3 0 11-2 5l-7 7a3 3 0 11-5 0 3 3 0 112-5z"/></svg>Skeleton</button><button type="button" class="opt" data-layer="organs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-7-5-11 5-6 10 3 4 5 4 6 2 1 2 3 2 6-2 5-5 1-15-6-10zM12 6V2"/></svg>Organs</button><h4>View</h4><button type="button" class="opt sm on" data-view="front">Front</button><button type="button" class="opt sm" data-view="back">Back</button><button type="button" class="opt sm" data-view="left">Left</button><button type="button" class="opt sm" data-view="right">Right</button><button type="button" class="pill" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 108-8H6M9 1L5 4l4 3"/></svg> Reset</button></div>
+ <div class="corner"><button type="button" id="spin" aria-label="Pause rotation" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button type="button" id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+ <aside class="panel right"><h3>Human Body</h3><p>A perfect blend of strength and complexity.</p><div class="mini" data-mini></div><b>Key Facts:</b><ul><li>About 30–37 trillion cells</li><li>Usually 206 bones in adults</li><li>More than 600 skeletal muscles</li></ul><div class="tip">💡 <b>Health Tip:</b><br>Stay active and keep your mind calm!</div><button type="button" class="pill glow" data-go="parts">Explore body parts →</button></aside>
+</div></section>
+<section class="view" id="parts"><h2 class="sec">Body Parts</h2><p class="mut">Kisi bhi part par tap karo, uska 3D model khulega.</p><div class="parts" id="partGrid"></div></section>
+<section class="view" id="part">
+<div class="scene detail">
+ <div class="stage" data-stage="part"></div>
+ <button type="button" class="pill back" data-go="parts">← All parts</button>
+ <aside class="panel right"><button type="button" class="x" data-go="parts" aria-label="Close">✕</button><h3 id="pName"></h3><p class="mut" id="pTag"></p><b>Function:</b><p id="pFunc"></p><b>Fun Fact:</b><p id="pFact"></p><b class="gold">Health Tip:</b><p id="pTip"></p><button type="button" class="pill glow" id="pMore">Learn More →</button><p class="note">General education only, not medical advice. <span id="pAnim"></span></p></aside>
+</div></section>
+<section class="view" id="nutrition">
+<div class="scene">
+ <div class="stage" data-stage="nutrition"></div>
+ <div class="title"><h2>Nutrition Galaxy</h2><p>Fuel your body with the right nutrients</p></div>
+ <div class="nut n1"><i>🌿</i><b>Vitamins</b><small id="nv"></small></div><div class="nut n2"><i>🌾</i><b>Fibre</b><small id="nf"></small></div><div class="nut n3"><i>💎</i><b>Minerals</b><small id="nm"></small></div><div class="nut n4"><i>💧</i><b>Water</b><small id="nw"></small></div>
+ <div class="factbar" id="nfact"></div>
+ <div class="fruits" id="fruitPick"></div>
+ <button type="button" class="pill allfood" data-go="food">All foods →</button>
+</div></section>
+<section class="view" id="health">
+<div class="dash">
+ <div class="dash-head"><div><h2>My Health</h2><p class="mut">Track. Monitor. Improve.</p></div><button type="button" class="pill" data-go="me">Account &amp; records</button></div>
+ <div class="hello"><span id="hInit">B</span><div><b id="hName">Hello!</b><br><small class="mut">Card dabao aur aaj ka number bharo.</small></div></div>
+ <div class="stats" id="hCards"></div>
+ <form class="entry" id="hForm" hidden><label id="hLabel"></label><input id="hInput" type="number" min="0" step="any" required><button class="pill glow">Save</button></form>
+ <div class="dash-row"><div class="chart"><b id="hTitle"></b><div id="hChart"></div></div><div class="trophy"><span>🏆</span><b id="hPraise"></b><small id="hSub"></small></div></div>
+ <p class="note">Ye numbers tum khud bharti ho; website sensor se steps ya sleep nahi naapti. Data isi browser mein rehta hai.</p>
+</div></section>
+
 
 <section class="view" id="food">
  <h1>Food explorer</h1>
@@ -210,8 +223,30 @@
 </main>
 <nav id="nav"></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/app.js"></script>
-<script>setTimeout(function(){var l=document.getElementById('bxLoading');if(!window.bvStarted&&l)l.textContent='3D viewer could not load. Check your internet and refresh. Other sections still work.'},12000)</script>
-<script type="module" src="js/anatomy.js"></script>
+<script src="js/features/navigation.js"></script>
+<script src="js/features/food.js"></script>
+<script src="js/features/yoga.js"></script>
+<script src="js/features/exercise.js"></script>
+<script src="js/features/gym.js"></script>
+<script src="js/features/medicine.js"></script>
+<script src="js/features/myths.js"></script>
+<script src="js/features/timer.js"></script>
+<script src="js/features/music.js"></script>
+<script src="js/features/reports.js"></script>
+<script src="js/features/account.js"></script>
+<script src="js/vendor/three.bundle.js"></script>
+<script src="js/3d/parts-data.js"></script>
+<script src="js/3d/engine.js"></script>
+<script src="js/3d/platform.js"></script>
+<script src="js/3d/scene.js"></script>
+<script src="js/3d/home.js"></script>
+<script src="js/3d/explorer.js"></script>
+<script src="js/3d/body-parts.js"></script>
+<script src="js/3d/nutrition.js"></script>
+<script src="js/3d/health.js"></script>
+<script src="js/3d/main.js"></script>
+<script src="js/features/back-button.js"></script>
+<script src="js/features/sound.js"></script>
+<footer class="credit">3D anatomy: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D © The Database Center for Life Science</a>, <a href="LICENSE.txt" target="_blank">CC BY-SA 2.1 JP</a> (modified) · adult male model</footer>
 </body>
 </html>

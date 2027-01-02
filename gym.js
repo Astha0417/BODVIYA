@@ -1,0 +1,7 @@
+/* Gym corner */
+/* gym */
+const G={"Beginner (3 days)":[["Day A",["Goblet squat 3×10","Dumbbell bench press 3×10","Lat pulldown 3×10","Plank 3×30 sec"]],["Day B",["Romanian deadlift 3×10","Overhead press 3×10","Seated cable row 3×10","Dead bug 3×8 each"]],["Day C",["Leg press 3×12","Incline push-up 3×10","One-arm dumbbell row 3×10","Farmer carry 3×30 m"]]],
+"Push / Pull / Legs":[["Push",["Bench press 4×6–10","Shoulder press 3×8–10","Incline dumbbell press 3×10","Triceps pushdown 3×12"]],["Pull",["Lat pulldown or pull-up 4×6–10","Barbell row 3×8–10","Face pull 3×15","Biceps curl 3×12"]],["Legs",["Squat 4×6–10","Romanian deadlift 3×8–10","Walking lunge 3×10 each","Calf raise 4×15"]]],
+"Rules":[["Warm-up",["5 min easy cardio","1–2 light sets before heavy lifts"]],["Progress",["When all reps feel clean, add a small amount of weight","Rest 1–3 minutes between sets"]],["Recovery",["Do not train the same muscles hard on back-to-back days","Sleep well and drink water"]],["Safety",["Use a spotter for heavy bench or squat","Sharp pain means stop"]]]};
+chips($("gchips"),Object.keys(G),c=>{$("glist").innerHTML="";G[c].forEach(([n,l],i)=>{const d=E("details","",`<summary>${n}</summary><ul>${l.map(s=>`<li>${s}</li>`).join("")}</ul>`);d.open=!i;$("glist").append(d)})});
+$("gw").oninput=()=>{const w=+$("gw").value;$("gp").textContent=w>=30&&w<=250?`About ${Math.round(w*.83)} g protein a day (healthy adult reference).`:"Reference for healthy adults."};

@@ -1,4 +1,4 @@
-The 3D anatomy models in this folder (skin.glb, muscles.glb, skeleton.glb, organs.glb)
+The 3D anatomy models in this project (the files in models/)
 are adapted from:
 
   BodyParts3D, (c) The Database Center for Life Science

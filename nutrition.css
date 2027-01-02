@@ -1,0 +1,64 @@
+/* nutrition */
+.title {
+  position: absolute;
+  left: clamp(14px,4vw,48px);
+  top: 18px;
+  pointer-events: none;
+}
+.title h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+.nut {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  max-width: 160px;
+  animation: float 5s ease-in-out infinite;
+}
+.nut i {
+  font-style: normal;
+  font-size: 1.7rem;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #9fdcff88;
+  background: #13235299;
+  box-shadow: 0 0 24px #53dcff66;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.factbar {
+  position: absolute;
+  left: 50%;
+  bottom: 62px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92%;
+  text-align: center;
+  background: #0a1535dd;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 8px 20px;
+}
+.fruits {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+.allfood {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}

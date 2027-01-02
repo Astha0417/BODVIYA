@@ -1,0 +1,161 @@
+/* base */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root {
+  --bg: #050914;
+  --panel: #0b1425;
+  --panel2: #0e1b30;
+  --ink: #edf6ff;
+  --mut: #8b9bb4;
+  --cyan: #53dcff;
+  --violet: #9676ff;
+  --green: #50e0b0;
+  --line: rgba(135,174,220,.16);
+  --warn: #392a20;
+  --shadow: 0 18px 70px rgba(0,0,0,.28);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% -20%,#142447 0%,var(--bg) 48%);
+  color: var(--ink);
+  font: 14px/1.6 'Manrope',system-ui,sans-serif;
+  padding-bottom: 92px;
+  min-height: 100vh;
+}
+button {
+  cursor: pointer;
+}
+.experience-label {
+  border: 1px solid var(--line);
+  color: var(--mut);
+  padding: 8px 12px;
+  border-radius: 30px;
+  font: 10px 'DM Mono',monospace;
+  letter-spacing: .08em;
+}
+main {
+  max-width: 1440px;
+  margin: auto;
+  padding: 24px clamp(14px,4vw,58px) 40px;
+}
+.view {
+  display: none;
+}
+.view.on {
+  display: block;
+}
+h1 {
+  font-size: clamp(2rem,5vw,4.4rem);
+  line-height: 1.04;
+  margin: 0 0 14px;
+  letter-spacing: -.065em;
+  font-weight: 800;
+}
+h1 em {
+  font-style: normal;
+  color: var(--cyan);
+  text-shadow: 0 0 35px #40d9ff55;
+}
+h2 {
+  margin: 26px 0 10px;
+  font-size: 1.35rem;
+  letter-spacing: -.035em;
+}
+h3 {
+  margin: 0 0 5px;
+  font-size: 1.02rem;
+}
+p {
+  margin: 5px 0;
+}
+.mut {
+  color: var(--mut);
+}
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+.eyebrow {
+  font: 10px 'DM Mono',monospace;
+  letter-spacing: .2em;
+  color: var(--cyan);
+  margin-bottom: 14px;
+}
+ol,ul {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(6,13,26,.92);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+  z-index: 9;
+  backdrop-filter: blur(18px);
+}
+nav button {
+  flex: 1;
+  max-width: 130px;
+  border: 0;
+  background: none;
+  padding: 9px 2px;
+  font: 600 .72rem 'Manrope',sans-serif;
+  color: #7387a2;
+  cursor: pointer;
+}
+nav button span {
+  display: block;
+  font-size: 1.25rem;
+}
+nav button.on {
+  color: var(--cyan);
+}
+nav button.on span {
+  filter: drop-shadow(0 0 7px #53dcff88);
+}
+body {
+  padding-bottom: 0;
+}
+#nav {
+  display: none;
+}
+main {
+  max-width: none;
+  padding: 0;
+}
+.view:not(#home):not(#explore):not(#part):not(#nutrition) {
+  max-width: 1240px;
+  margin: auto;
+  padding: 24px clamp(14px,4vw,48px) 40px;
+}
+.n1 {
+  left: 18%;
+  top: 24%;
+}
+.n2 {
+  right: 18%;
+  top: 22%;
+  animation-delay: 1s;
+}
+.n3 {
+  left: 20%;
+  bottom: 24%;
+  animation-delay: 2s;
+}
+.n4 {
+  right: 19%;
+  bottom: 23%;
+  animation-delay: 3s;
+}

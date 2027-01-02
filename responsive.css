@@ -1,0 +1,173 @@
+/* responsive */
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior: auto!important;
+    transition: none!important;
+  }
+}
+@media(max-width:900px) {
+  .top {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .top>.pill {
+    margin-left: auto;
+    padding: 7px 14px;
+  }
+  .menu {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    margin: 0;
+    gap: 8px;
+  }
+  .dd:nth-child(n+3) div {
+    left: auto;
+    right: -8px;
+  }
+  .brand strong {
+    font-size: 19px;
+  }
+  .hero3d {
+    height: 760px;
+  }
+  .hero3d .stage {
+    top: 190px;
+    bottom: 150px;
+  }
+  .hero-copy {
+    top: 16px;
+    transform: none;
+    max-width: 92%;
+  }
+  nav.side {
+    left: 8px;
+    right: 8px;
+    top: auto;
+    bottom: 34px;
+    transform: none;
+    flex-direction: row;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+  nav.side button {
+    white-space: nowrap;
+    padding-right: 12px;
+  }
+  .scene {
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+  }
+  .scene .stage {
+    position: relative;
+    height: 62vh;
+    min-height: 420px;
+    flex: none;
+  }
+  .left {
+    position: static;
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-height: none;
+    padding: 10px;
+    order: 2;
+  }
+  .left h4,.brandmini {
+    display: none;
+  }
+  .panel,.detail .panel {
+    position: static;
+    width: auto;
+    margin: 10px;
+    max-height: none;
+    order: 3;
+  }
+  .corner {
+    right: 10px;
+  }
+  .title {
+    position: static;
+    padding: 14px;
+  }
+  .allfood {
+    position: static;
+    margin: 8px auto;
+  }
+  .nut {
+    top: auto;
+    bottom: auto;
+  }
+  .n1 {
+    top: 90px;
+    left: 8px;
+  }
+  .n2 {
+    top: 90px;
+    right: 8px;
+  }
+  .n3 {
+    top: calc(62vh - 10px);
+    left: 8px;
+  }
+  .n4 {
+    top: calc(62vh - 10px);
+    right: 8px;
+  }
+  .nut i {
+    width: 48px;
+    height: 48px;
+    font-size: 1.3rem;
+  }
+  .nut {
+    max-width: 110px;
+    font-size: .75rem;
+  }
+  .factbar,.fruits {
+    position: static;
+    transform: none;
+    margin: 8px auto;
+    border-radius: 14px;
+  }
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .dash-row {
+    grid-template-columns: 1fr;
+  }
+}
+@media(max-width:900px) {
+  .parts {
+    grid-template-columns: repeat(2,1fr);
+  }
+  #nutrition .title {
+    order: -1;
+  }
+  .n3,.n4 {
+    top: calc(62vh + 20px);
+  }
+  .scroll {
+    display: none;
+  }
+}
+@media(max-width:900px) {
+  .tool {
+    padding: 6px 9px;
+    font-size: .75rem;
+  }
+  .tool .word {
+    display: none;
+  }
+  header.top>.pill {
+    display: none;
+  }
+  #soundBtn {
+    margin-left: auto;
+  }
+}
+@media (max-width:900px){.n1,.n2{top:112px}}

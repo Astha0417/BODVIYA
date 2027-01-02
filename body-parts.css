@@ -1,0 +1,60 @@
+/* body-parts */
+.gold {
+  color: #ffd77a;
+}
+.x {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #0b1736;
+  color: var(--ink);
+}
+.back {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+}
+.detail .panel {
+  width: 330px;
+}
+.sec {
+  font-size: 2rem;
+  margin-bottom: 0;
+}
+.parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(190px,1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.part-card {
+  border: 1px solid #53dcff44;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 35%,#173064,#0a1330 70%);
+  color: var(--ink);
+  padding: 12px;
+  text-align: center;
+  font: inherit;
+}
+.part-card:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 24px #53dcff55;
+  transform: translateY(-3px);
+}
+.part-card img,.part-card .ph {
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+  object-fit: contain;
+}
+.part-card b {
+  display: block;
+  font-size: 1.05rem;
+}
+.part-card small {
+  color: var(--mut);
+}
