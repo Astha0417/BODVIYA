@@ -51,7 +51,7 @@ addEventListener('resize', resize);
 function busy(stage, promise) {
   const s = stageOf(stage); s.querySelector('.loading3d')?.remove();
   const tag = el('div', 'loading3d', 'Loading 3D…'); s.append(tag);
-  return promise.then(r => { tag.remove(); return r; }, e => { console.error(e); tag.textContent = '3D model could not load. Check that the models folder is there, then refresh.'; throw e; });
+  return promise.then(r => { tag.remove(); return r; }, e => { console.error(e); tag.textContent = '3D model could not load. Check that all files are uploaded, then refresh.'; throw e; });
 }
 
 function setSpin(on) { BV.state.spinning = on; $('spin').setAttribute('aria-pressed', !on); }

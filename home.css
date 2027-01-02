@@ -23,7 +23,7 @@
   height: calc(100vh - 76px);
   min-height: 600px;
   overflow: hidden;
-  background: url(../images/bg.jpg) center/cover,url(../images/bg.svg) center/cover,#050914;
+  background: url(bg.jpg) center/cover,url(bg.svg) center/cover,#050914;
 }
 .hero-copy {
   position: absolute;

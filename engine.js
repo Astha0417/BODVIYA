@@ -14,13 +14,13 @@ const cache = {};
 function modelBytes(name) {
   return new Promise((resolve, reject) => {
     const tag = document.createElement('script');
-    tag.src = 'models/' + name + '.model.js';
+    tag.src = name + '.model.js';
     tag.onload = () => {
       const bin = atob(window.BV_MODELS[name]), bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       delete window.BV_MODELS[name]; tag.remove(); resolve(bytes.buffer);
     };
-    tag.onerror = () => { tag.remove(); reject(new Error('missing models/' + name + '.model.js')); };
+    tag.onerror = () => { tag.remove(); reject(new Error('missing ' + name + '.model.js')); };
     document.head.append(tag);
   });
 }

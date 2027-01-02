@@ -9,17 +9,9 @@
 - Nutrition Galaxy, My Health (numbers entered by the user), food, yoga, exercise, gym, medicine and research sections, login and report locker.
 
 ## Run
-Open `index.html` by double-clicking it, or use GitHub Pages. Optional: add `images/bg.jpg` to replace the drawn background.
+Open `index.html` by double-clicking it, or use GitHub Pages. Optional: add `bg.jpg` to replace the drawn background.
 
-```
-index.html          page structure
-css/                styles, one file per area
-js/features/        food, yoga, gym, login, timer, back button, sound...
-js/3d/              Bodyverse 3D code
-js/vendor/          Three.js (third-party, minified)
-models/             3D anatomy models (base64 GLB)
-images/             background
-```
+All files are in one folder: `.css` files are styles, `.js` files are code (one per feature), `*.model.js` files are the 3D models, `three.bundle.js` is the third-party Three.js library.
 
 ## Notes
 Health content is educational, not medical advice, and has not been reviewed by a medical professional.
