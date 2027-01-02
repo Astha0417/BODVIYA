@@ -1,0 +1,18 @@
+The 3D anatomy models in this folder (skin.glb, muscles.glb, skeleton.glb, organs.glb)
+are adapted from:
+
+  BodyParts3D, (c) The Database Center for Life Science
+  licensed under CC Attribution-Share Alike 2.1 Japan
+
+  Source: https://github.com/Kevin-Mattheus-Moerman/BodyParts3D
+  Licence: https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en
+  Terms: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+
+Changes made: parts selected and merged into layers, only the largest (outer)
+skin surface kept, polygon count reduced, axes converted, meshopt compression.
+
+These model files stay under CC BY-SA 2.1 Japan. The MIT licence of this
+repository covers the code only, not these files.
+
+Reference: Mitsuhashi N. et al., "BodyParts3D: 3D structure database for
+anatomical concepts", Nucleic Acids Research, 2009. doi:10.1093/nar/gkn613

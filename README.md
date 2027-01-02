@@ -1,20 +1,22 @@
-# BODVIYA
-**Learn. Move. Track. Thrive.**
+# BODVIYA — Bodyverse
 
-A health awareness web app for India.
+**Your Body. Your Universe.**
+
+A health awareness web app for India, redesigned with a dark futuristic visual identity and an interactive Three.js 3D home environment.
 
 ## Features
-- Indian food explorer (fruits, vegetables, protein foods)
-- Step-by-step yoga, exercises by goal, gym guide
-- Email login and activity history synced with Supabase (Row Level Security)
-- Activity timer with monthly history
-- Basic medicine information, BMI check, report locker
-- Research library with links to papers and guidelines
+- Real 3D human anatomy (BodyParts3D meshes, adult male model): holographic skin, muscles, skeleton and organs as separate layers.
+- Rotate, zoom, front/back/side views, reset; tap or pick brain, heart, lungs, liver, stomach, kidneys or intestines; isolate an organ; info panel.
+- Food explorer, yoga, exercise, gym, medicine guide, research library, account, activity timer, BMI check and report locker.
+- Regular navigation keeps working if 3D is unavailable.
 
 ## Run
-Open `index.html` in a browser. No installation needed.
+Serve the folder over HTTP (for example `python -m http.server`) or use GitHub Pages; opening `index.html` directly from disk cannot load the 3D models. The 3D scene imports Three.js and GSAP from jsDelivr and the fonts from Google Fonts. The rest of the app remains a static site and can be hosted on GitHub Pages.
 
-## Note
-This is an early demo for education only, not medical advice. Health content has not yet been reviewed by a medical professional. Without login, data stays in your browser. With login (Supabase), email and activity history are stored online; report files stay in the browser.
+## Notes
+- Health content is educational and not medical advice. It has not yet been reviewed by a medical professional.
+- Login/activity history uses the existing Supabase project configuration in `js/app.js`.
+- Without login, activity data remains in the browser.
 
-feature update branch created for pull request practice
+## 3D model credit and licence
+BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan. The GLB files in `models/` are simplified adaptations and stay under that licence; see `models/LICENSE.txt`. The MIT licence covers the code only.

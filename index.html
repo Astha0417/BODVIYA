@@ -2,18 +2,50 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BODVIYA — Learn. Move. Track. Thrive.</title>
 <link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"}}</script>
 </head>
 <body>
 <header>
- <div class="logo">BOD<b>VIYA</b></div><div class="mut">Learn · Move · Track · Thrive</div></header>
+ <a class="brand" href="#home" data-go="home"><span class="brand-mark">B</span><span><strong>BOD<span>VIYA</span></strong><small>YOUR BODY. YOUR UNIVERSE.</small></span></a>
+ <div class="header-right"><span class="status-dot"></span><span class="mut">BODYVERSE ONLINE</span><span class="experience-label">3D EXPERIENCE</span></div>
+</header>
 <main>
 
 <section class="view on" id="home">
-<div class="hero">
- <h1>Aaj apne body ke liye kya karoge?</h1>
- <p>Pick one. 10 minutes is a good start.</p>
- <button class="btn" data-go="move">Start moving →</button>
+<div class="world-shell">
+ <div class="world-topline"><span><i></i> BODVIYA BODYVERSE</span><span class="world-hint">DRAG TO ROTATE · TAP AN ORGAN TO LEARN</span></div>
+ <div class="world-stage" id="bxStage">
+  <canvas id="bxCanvas" aria-label="Interactive 3D human anatomy model"></canvas>
+  <div class="world-overlay" id="bxHero">
+   <div class="eyebrow">EXPLORE · LEARN · LIVE BETTER</div>
+   <h1>Step into the<br><em>Bodyverse.</em></h1>
+   <p>Your body, your universe. Look beneath the skin in 3D.</p>
+   <button type="button" class="btn primary" id="bxEnter">ENTER YOUR BODYVERSE <span>↗</span></button>
+  </div>
+  <nav class="bx-zones" aria-label="Bodyverse zones"><button type="button" data-go="food"><i>🥗</i>Nutrition Galaxy</button><button type="button" data-go="yoga"><i>🧘</i>Calm Zone · Yoga</button><button type="button" data-go="move"><i>🏃</i>Movement Zone</button><button type="button" data-go="gym"><i>🏋️</i>Strength Station</button><button type="button" data-go="meds"><i>💊</i>Medicine Guide</button><button type="button" data-go="research"><i>📚</i>Knowledge Lab</button><button type="button" data-go="me"><i>📊</i>My Health</button></nav>
+  <div class="bx-ui" id="bxUi" hidden>
+   <div class="bx-tools">
+    <h4>Layers</h4><button type="button" class="bx-btn" data-layer="skin" aria-pressed="true">Skin</button><button type="button" class="bx-btn" data-layer="muscles" aria-pressed="false">Muscles</button><button type="button" class="bx-btn" data-layer="skeleton" aria-pressed="false">Skeleton</button><button type="button" class="bx-btn" data-layer="organs" aria-pressed="true">Organs</button>
+    <h4>View</h4><button type="button" class="bx-btn" data-view="front">Front</button><button type="button" class="bx-btn" data-view="back">Back</button><button type="button" class="bx-btn" data-view="left">Left side</button><button type="button" class="bx-btn" data-view="right">Right side</button>
+    <div class="bx-zoom"><button type="button" class="bx-btn" data-zoom="0.8" aria-label="Zoom in">＋</button><button type="button" class="bx-btn" data-zoom="1.25" aria-label="Zoom out">－</button></div>
+    <button type="button" class="bx-btn" id="bxReset">⟲ Reset</button>
+    <button type="button" class="bx-btn" id="bxExit">✕ Exit</button>
+   </div>
+   <aside class="bx-info" aria-live="polite">
+    <canvas id="bxPreview" width="240" height="170" hidden></canvas>
+    <small id="bxSystem"></small><h3 id="bxName"></h3><p id="bxFunc"></p>
+    <h4>Interesting facts</h4><ul id="bxFacts"></ul>
+    <h4>Wellness tip</h4><p id="bxTip"></p>
+    <div class="bx-actions"><button type="button" class="btn alt" id="bxIsolate" hidden>Isolate organ</button><button type="button" class="btn alt" id="bxMore" hidden></button></div>
+    <p class="bx-note">General education only, not medical advice or diagnosis.</p>
+   </aside>
+   <div class="bx-organs"><button type="button" class="chip" data-organ="brain">Brain</button><button type="button" class="chip" data-organ="heart">Heart</button><button type="button" class="chip" data-organ="lungs">Lungs</button><button type="button" class="chip" data-organ="liver">Liver</button><button type="button" class="chip" data-organ="stomach">Stomach</button><button type="button" class="chip" data-organ="kidneys">Kidneys</button><button type="button" class="chip" data-organ="intestines">Intestines</button></div>
+  </div>
+  <div class="bx-loading" id="bxLoading" role="status">Loading 3D anatomy…</div>
+ </div>
+ <div class="world-bottom bx-credit"><span>3D anatomy: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D © The Database Center for Life Science</a>, <a href="models/LICENSE.txt" target="_blank">CC BY-SA 2.1 JP</a> (simplified) · adult male model</span></div>
 </div>
+<div class="welcome-row"><div><div class="eyebrow">YOUR DAILY CHECK-IN</div><h2>Aaj apne body ke liye kya karoge?</h2><p class="mut">Pick one. 10 minutes is a good start.</p></div><button class="btn" data-go="move">START MOVING ↗</button></div>
 <h2>Jump in</h2><div class="grid small">
 <button class="card" data-go="food">
  <div class="big">🥭</div><h3>Fruits &amp; veggies</h3></button>
@@ -179,5 +211,7 @@
 <nav id="nav"></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/app.js"></script>
+<script>setTimeout(function(){var l=document.getElementById('bxLoading');if(!window.bvStarted&&l)l.textContent='3D viewer could not load. Check your internet and refresh. Other sections still work.'},12000)</script>
+<script type="module" src="js/anatomy.js"></script>
 </body>
 </html>
